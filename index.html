@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="Portfolio of Shiv Shankar Kushwaha, Full Stack Developer." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Shiv Shankar Kushwaha — Full Stack Developer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="nav-shell">
+        <div class="nav-left">
+          <a class="brand" href="#hero"><span class="brand-dot"></span><span>SSK.</span></a>
+          <button class="chapter-pill" id="chapterPill" type="button">
+            <span class="indigo" id="navChapter">CH 01/06</span>
+            <span class="dot">•</span>
+            <span class="nav-topic" id="navTopic">Identity &amp; Scale</span>
+            <span class="nav-progress" id="navProgress">0%</span>
+          </button>
+        </div>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button id="storyNav" type="button" class="active">Story</button>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="hire-button" href="#contact"><span class="mobile-label">Hire</span><span class="desktop-label">Hire / Contact</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+          <div class="location-badge"><span></span>Noida, India • Full Stack Developer</div>
+          <h1>SHIV SHANKAR<span>KUSHWAHA</span></h1>
+          <p class="hero-lede">Full Stack Developer engineering <em>scalable web &amp; mobile platforms</em> and <strong>RESTful APIs</strong> serving <em>20,000+ active users</em>.</p>
+          <div class="hero-stats">
+            <div><b>20K+</b><span>Users Served</span></div>
+            <div><b class="indigo">+40%</b><span>CRM Efficiency</span></div>
+            <div><b>+20%</b><span>Ops Gain</span></div>
+            <div><b class="indigo">99.9%</b><span>Uptime Infra</span></div>
+          </div>
+          <div class="hero-actions">
+            <button id="enterStory" class="primary-button" type="button">Scroll to Enter the Story <span>↓</span></button>
+            <a class="secondary-button" href="#projects">Explore 4 Projects</a>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <span>600vh Interactive Particle Story Below</span>
+          <button id="enterChapter" type="button" class="scroll-cue">Enter Chapter 01 <span>↓</span></button>
+        </div>
+      </section>
+
+      <section id="story" class="story" aria-label="Interactive 6-Chapter Career & Project Story">
+        <div class="story-sticky">
+          <canvas id="particleCanvas"></canvas>
+          <div class="story-scrim"></div>
+          <div class="story-inner">
+            <div class="story-status">
+              <div><span class="pulse-dot"></span>Interactive Particle Story</div>
+              <div class="topology">Topology: <strong id="shapeLabel">3D Global Network Sphere</strong></div>
+            </div>
+            <div class="story-layout">
+              <article class="chapter-card" id="chapterCard">
+                <div class="chapter-card-head">
+                  <span class="chapter-tag" id="chapterTag">01 / IDENTITY &amp; SCALE</span>
+                  <span class="chapter-period" id="chapterPeriod">2+ Years Full-Stack SDLC • Noida, India</span>
+                </div>
+                <h2 id="chapterTitle">Architecting Scale for 20,000+ Users</h2>
+                <p class="chapter-subtitle" id="chapterSubtitle">End-to-end engineering from system design to zero-downtime cloud deployment.</p>
+                <p class="chapter-description" id="chapterDescription">Solutions-driven Full Stack Developer specializing in scalable web applications and RESTful APIs serving over 20,000 active users.</p>
+                <div class="chapter-metrics" id="chapterMetrics"></div>
+                <div class="chapter-highlights" id="chapterHighlights"></div>
+              </article>
+              <div class="chapter-scrubber" id="chapterScrubber"></div>
+            </div>
+            <div class="story-progress-wrap">
+              <div class="progress-labels"><span id="chapterCount">Chapter 01 of 06</span><span id="storyProgressText">Scroll Progress: 0%</span></div>
+              <div class="story-progress"><div id="storyProgress"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Featured Engineering Systems</p>
+              <h2>Production &amp; Enterprise Projects</h2>
+              <p class="section-lede">Full-stack calling automation, real estate transaction &amp; deal management, live GPS employee tracking, and multi-tenant learning operations.</p>
+            </div>
+            <div class="filters" id="projectFilters">
+              <button type="button" class="active" data-category="All">All</button>
+              <button type="button" data-category="Enterprise CRM">Enterprise CRM</button>
+              <button type="button" data-category="PropTech & LMS">PropTech &amp; LMS</button>
+              <button type="button" data-category="Workforce Ops">Workforce Ops</button>
+            </div>
+          </div>
+          <div class="project-grid" id="projectGrid"></div>
+        </div>
+      </section>
+
+      <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+          <div class="modal-head">
+            <div>
+              <p class="modal-kicker" id="modalKicker"></p>
+              <h3 id="modalTitle"></h3>
+              <p class="modal-subtitle" id="modalSubtitle"></p>
+            </div>
+            <button type="button" id="closeModal" aria-label="Close modal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div><h4>Architecture Overview</h4><p id="modalArchitecture"></p></div>
+            <div><h4>Key Capabilities &amp; Outcomes</h4><ul id="modalFeatures"></ul></div>
+            <div><h4>Stack &amp; Infrastructure</h4><div class="tag-row modal-tags" id="modalTags"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <section id="experience" class="section">
+        <div class="shell">
+          <p class="eyebrow">Career Trajectory &amp; Impact</p>
+          <h2>Professional Experience &amp; Leadership</h2>
+          <div class="experience-grid">
+            <article class="panel dizi">
+              <div class="experience-head">
+                <div><span class="mono indigo">April 2025 – October 2026</span><h3>Fullstack Developer</h3><p class="indigo">Dizi IT Solutions</p></div>
+                <span class="achievement-pill">+40% CRM • +20% Real Estate</span>
+              </div>
+              <ul class="experience-list">
+                <li>Developed a Sales CRM system to manage user access, track leads, and monitor employee workflows, improving overall operational efficiency by <strong>40%</strong>.</li>
+                <li>Enhanced and optimized a Real Estate Management System, improving system performance and operational efficiency by <strong>20%</strong>.</li>
+                <li>Managed backend processes with automated failure detection, self-healing restarts, performance monitoring, and automatic recovery.</li>
+                <li>Built responsive interfaces connected to RESTful APIs, relational and NoSQL databases, third-party services, and secure authentication workflows.</li>
+              </ul>
+            </article>
+            <div class="experience-side">
+              <article class="panel">
+                <span class="mono muted">March 2024 – March 2025</span><h3>Frontend Developer</h3><p class="indigo">Vidvandya</p>
+                <ul class="compact-list"><li>Built responsive interfaces with HTML5, CSS3, JavaScript, and React.js.</li><li>Translated UI/UX wireframes into accessible, pixel-accurate components.</li><li>Integrated RESTful APIs and improved load speed and browser consistency.</li></ul>
+              </article>
+              <article class="panel achievement-panel">
+                <p class="eyebrow">Key Achievements</p>
+                <div><p class="achievement-title">Senior Software Developer (Volunteer)</p><p class="muted">Volunteered 9 months architecting and maintaining W-Caller CRM.</p></div>
+                <div class="achievement-border"><p class="achievement-title">Team Lead — Real Estate Software</p><p class="muted">Coordinated teams to streamline workflows and ensure reliable delivery.</p></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack" class="section">
+        <div class="shell">
+          <p class="eyebrow">Engineering Stack &amp; Credentials</p>
+          <h2>Technical Arsenal &amp; Education</h2>
+          <div class="skill-grid" id="skillGrid"></div>
+          <div class="education-grid">
+            <article class="panel"><span class="mono indigo">2020 – 2024 • Graduation</span><h3>Bachelor of Technology (B.Tech)</h3><p>Buddha Institute of Technology, Gorakhpur</p></article>
+            <article class="panel"><span class="mono muted">2019 – 2020 • Higher Secondary</span><h3>Higher Secondary Education</h3><p>S S V Inter College, Ayodhya</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="shell">
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow">Initiate Collaboration</p>
+            <h2>Let’s build scalable systems together.</h2>
+            <p class="contact-summary">Solutions-driven Software Developer with 2 years of experience in full-stack development, specializing in building and deploying scalable web applications and RESTful APIs that serve over 20,000 users.</p>
+            <div class="contact-info">
+              <div class="email-row"><a href="mailto:shi.mi.kush@gmail.com">shi.mi.kush@gmail.com</a><button id="copyEmail" type="button">Copy Email</button></div>
+              <div class="contact-details"><a href="tel:+918604298591">+91 8604298591</a><div>Noida, India</div></div>
+            </div>
+          </div>
+          <form id="contactForm" class="contact-form">
+            <h3>Direct Message</h3>
+            <label>Your Name<input type="text" name="name" required placeholder="Enter your name" /></label>
+            <label>Email Address<input type="email" name="email" required placeholder="you@company.com" /></label>
+            <label>Project or Role Inquiry<textarea name="message" required rows="3" placeholder="Tell me about your team, product, or architecture goals..."></textarea></label>
+            <button type="submit">Send Message →</button>
+          </form>
+        </div>
+        <div class="footer-bottom"><p>© <span id="year"></span> SHIV SHANKAR KUSHWAHA. All rights reserved.</p><button id="backToTop" type="button">Back to Top ↑</button></div>
+      </div>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
